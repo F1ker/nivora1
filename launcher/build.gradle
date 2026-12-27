@@ -1,0 +1,15 @@
+plugins { id 'java' }
+version = rootProject.mod_version
+repositories { mavenCentral() }
+dependencies { implementation 'com.google.code.gson:gson:2.13.2' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+processResources {
+    from(project(':').tasks.named('remapJar')) { rename { 'nivora.jar' } }
+}
+jar {
+    archiveBaseName = 'nivora-launcher'
+    manifest { attributes 'Main-Class': 'dev.nivora.launcher.Launcher' }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.runtimeClasspath.collect { zipTree(it) } }
+}

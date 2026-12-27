@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.nivora.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ClientWorldMixin", "GameRendererMixin", "HeldItemRendererMixin", "SkyRenderingMixin", "SplashOverlayMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
